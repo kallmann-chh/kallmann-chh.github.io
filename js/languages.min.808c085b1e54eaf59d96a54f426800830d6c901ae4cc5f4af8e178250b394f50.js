@@ -1,0 +1,1 @@
+window.SITE_LANGUAGES={base:"",default:"en",available:[{code:"en",name:"English"},{code:"it",name:"Italiano"}]}

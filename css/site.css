@@ -1,0 +1,204 @@
+/*
+ * Site stylesheet, "Sea" palette (blue and teal).
+ *
+ * Why it is shaped this way: the site is text for patients and families, read
+ * on phones as often as on desktops. There are no photos or icons at launch,
+ * so colour and typography carry the identity. Every text colour meets WCAG AA
+ * contrast on its background; pink and light blue are avoided so that colour
+ * does not suggest a gender label.
+ */
+:root {
+  --text: #1f2328;
+  --muted: #4f5b66;
+  --primary: #1d5c8c;        /* links, headings accents; 7.0:1 on white */
+  --primary-dark: #154466;   /* hover and active states */
+  --teal: #2a7f74;           /* secondary accent; 4.8:1 on white */
+  --surface: #f3f8fb;        /* tinted blocks */
+  --note-ai: #fff4e5;
+  --note-reviewed: #e6f4f1;
+  --border: #cfdde6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: #ffffff;
+}
+
+a {
+  color: var(--primary);
+}
+
+a:hover {
+  color: var(--primary-dark);
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  background: #ffffff;
+  padding: 0.5rem;
+}
+
+.site-header,
+main,
+.site-footer {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.site-header {
+  border-bottom: 3px solid var(--teal);
+}
+
+.site-header__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.site-title {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.lang-switcher a {
+  margin-right: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.lang-switcher a[aria-current="true"] {
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.main-menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main-menu a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.main-menu a[aria-current="page"] {
+  color: var(--text);
+  border-bottom: 2px solid var(--teal);
+}
+
+h1,
+h2 {
+  line-height: 1.25;
+  color: var(--primary-dark);
+}
+
+.translation-status,
+.placeholder-notice {
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.translation-status--ai {
+  background: var(--note-ai);
+}
+
+.translation-status--reviewed {
+  background: var(--note-reviewed);
+}
+
+.placeholder-notice {
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.home-intro p {
+  font-size: 1.15rem;
+}
+
+.home-doors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.door {
+  display: block;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.door:hover,
+.door:focus {
+  background: var(--primary-dark);
+  color: #ffffff;
+}
+
+.home-block {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--teal);
+  background: var(--surface);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.home-block h2 {
+  margin-top: 0;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border-radius: 0.4rem;
+  background: var(--teal);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover,
+.button:focus {
+  background: #1f6158;
+  color: #ffffff;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
